@@ -1,9 +1,9 @@
 #include "binarytree.c"
 
 void updatenode(node *n, int num) {
-    n.number = num;
-    n.lower = NULL;
-    n.higher = NULL;
+    n->number = num;
+    n->lower = NULL;
+    n->higher = NULL;
 }
 
 int main(void) {

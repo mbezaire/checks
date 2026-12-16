@@ -53,12 +53,18 @@ def runs():
 
     check50.c.valgrind("./binarytree" + nums).stdout(numstr.strip()).exit(0)
 
-# @check50.check(runs)
-# def runs3():
-#     """binarytree.c searches well"""
-#     check50.include("test_time.c")
-#     # data = data.replace("int main(void)","void other()")
+@check50.check(runs)
+def runs3():
+    """binarytree.c searches well"""
+    check50.include("test_time.c")
+    with open('binarytree.c') as f:
+        data = f.read()
 
-#     check50.run("clang -c binarytree.c").stdout() #.exit(0)
-#     check50.c.compile("test_time.c", lcs50=True)
-#     check50.c.run("./test_time").stdin("Martin").stdout("Found Martin\n").exit(0)
+    data = data.replace("int main(void)","void other()")
+    with open('binarytree.c','w') as f:
+        f.write(data)
+
+
+    check50.run("clang -c binarytree.c").stdout() #.exit(0)
+    check50.c.compile("test_time.c", lcs50=True)
+    check50.c.run("./test_time").stdout("Searching for 0, expected 0 and got 0\nSearching for 1, expected 1 and got 0\nSearching for 2, expected 0 and got 0\nSearching for 10, expected 0 and got 0\nSearching for 11, expected 1 and got 0\nSearching for 12, expected 1 and got 0\nSearching for 13, expected 0 and got 0\nSearching for 23, expected 0 and got 0\nSearching for 24, expected 1 and got 0\nSearching for 25, expected 0 and got 0\nSearching for 35, expected 0 and got 0\nSearching for 38, expected 1 and got 0\nSearching for 40, expected 0 and got 0\nSearching for 50, expected 1 and got 0\nSearching for 60, expected 0 and got 0\nSearching for 100, expected 0 and got 0\nSearching for 302, expected 1 and got 0\nSearching for 303, expected 0 and got 0\n").exit(0)

@@ -44,7 +44,6 @@ def runs():
         numbers.append(random.randint(5, 121))
         nums += " " + str(numbers[-1])
 
-    numbers.append(numbers[-1])
     nums += " " + str(numbers[-1])
     numbers.sort()
 

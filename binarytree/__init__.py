@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Wed Sep 29 18:28:44 2021
+
+@author: marianne.bezaire
+"""
+
+import check50
+import check50.c
+import random
+
+@check50.check()
+def exists():
+    """binarytree.c was submitted"""
+    check50.exists("binarytree.c")
+
+@check50.check(exists)
+def compiles():
+    """binarytree.c compiles"""
+    check50.c.compile("binarytree.c", lcs50=True)
+
+@check50.check(compiles)
+def runs2():
+    """binarytree.c prints a list of numbers in order"""
+    nums = ""
+    numbers = []
+    for _ in range(random.randint(5,8)):
+        numbers.append(random.randint(5, 121))
+        nums += " " + str(numbers[-1])
+
+    numbers.sort()
+    numstr = " ".join(numbers)
+    check50.c.run("./binarytree" + nums).stdout(numstr).exit(0)
+
+
+@check50.check(runs2)
+def runs():
+    """binarytree.c uses memory wisely"""
+    nums = ""
+    numbers = []
+    for _ in range(random.randint(5,8)):
+        numbers.append(random.randint(5, 121))
+        nums += " " + str(numbers[-1])
+
+    numbers.append(numbers[-1])
+    nums += " " + str(numbers[-1])
+    numbers.sort()
+    numstr = " ".join(numbers)
+
+    check50.c.valgrind("./binarytree" + nums).stdout(numstr).exit(0)

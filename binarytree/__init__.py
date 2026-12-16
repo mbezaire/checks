@@ -31,8 +31,8 @@ def runs2():
     numbers.sort()
     numstr = ""
     for item in numbers:
-        numstr += " " + str(item)
-    check50.c.run("./binarytree" + nums).stdout(numstr).exit(0)
+        numstr += str(item) + " "
+    check50.c.run("./binarytree" + nums).stdout(numstr.strip()).exit(0)
 
 
 @check50.check(runs2)
@@ -50,9 +50,9 @@ def runs():
 
     numstr = ""
     for item in numbers:
-        numstr += " " + str(item)
+        numstr +=  str(item) + " "
 
-    check50.c.valgrind("./binarytree" + nums).stdout(numstr).exit(0)
+    check50.c.valgrind("./binarytree" + nums).stdout(numstr.strip()).exit(0)
 
 @check50.check(runs)
 def runs3():

@@ -1,42 +1,30 @@
-#include "nametree.c"
+#include "binarytree.c"
+
+void updatenode(node *n, int num) {
+    n.number = num;
+    n.lower = NULL;
+    n.higher = NULL;
+}
 
 int main(void) {
-
-    // lets read in from our file, names.csv
-    char filename[] = "names.csv"; // hardcode is fine
-    FILE *file = fopen(filename, "r");
-
-    node *start = NULL;
-    // now that we are using NULL as a starting value, make sure you
-    // have deleted the start->name[0] business - there is no memory to -> to yet!
-
-
-    char name[20];  // this is a standalone variable to store
-                    // what we read in via the loop
-
-    // we read into the name variable each time
-    while (fgets(name, 20, file)) {
-        // each name that we read, we'll create a node for
-        node *nextname = malloc(sizeof(node));
-        strcpy(nextname->name, name);
-        nextname->earlier = NULL;
-        nextname->later = NULL; // zero-out the pointers!!
-
-        //let's check if we're adding the very first name
-        if (start == NULL) {
-            start = nextname; // look to add the first one
-        } else {
-            // traverse to find a new location to add
-            traverse(start, nextname);
-        }
+    node nodearray[7];
+    int arr[] = {50, 24, 12, 302, 38, 1, 11};
+    for (int i = 0; i < 7; i++) {
+        updatenode(nodearray + i, arr[i]);
     }
-    fclose(file);
-    printf("Enter a name: ");
-    fgets(name, 20, stdin);
-    int result = search_tree(start, name);
-    if (result == 1)
-        printf("Found %s\n", name);
-    else
-        printf("Did not find %s\n", name);
-    free_tree(start);
+
+    nodearray[0].lower = &nodearray[1];
+    nodearray[1].lower = &nodearray[2];
+    nodearray[0].higher = &nodearray[3];
+    nodearray[1].higher = &nodearray[4];
+    nodearray[2].lower = &nodearray[5];
+    nodearray[5].higher = &nodearray[6];
+
+    int searcharr[] = {0, 1, 2, 10, 11, 12, 13, 23, 24, 25, 35, 38, 40, 50, 60, 100, 302, 303};
+    int results[18] = {0, 1, 0, 0,   1,  1,  0,  0,  1,  0,  0,  1,  0,  1,  0,   0,   1,   0};
+
+    for (int i = 0; i < 18; i++) {
+        int res = search(nodearray, searcharr[i]);
+        printf("Searching for %i, expected %i and got %i\n", searcharr[i], results[i], res);
+    }
 }

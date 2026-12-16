@@ -45,6 +45,19 @@ def runs():
     numbers.append(numbers[-1])
     nums += " " + str(numbers[-1])
     numbers.sort()
-    numstr = " ".join(numbers)
+
+    numstr = ""
+    for item in numbers:
+        numstr += " " + str(item)
 
     check50.c.valgrind("./binarytree" + nums).stdout(numstr).exit(0)
+
+@check50.check(runs)
+def runs3():
+    """binarytree.c searches well"""
+    check50.include("test_time.c")
+    # data = data.replace("int main(void)","void other()")
+
+    check50.run("clang -c binarytree.c").stdout() #.exit(0)
+    check50.c.compile("test_time.c", lcs50=True)
+    check50.c.run("./test_time").stdin("Martin").stdout("Found Martin\n").exit(0)

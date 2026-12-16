@@ -29,7 +29,9 @@ def runs2():
         nums += " " + str(numbers[-1])
 
     numbers.sort()
-    numstr = " ".join(numbers)
+    numstr = ""
+    for item in numbers:
+        numstr += " " + str(item)
     check50.c.run("./binarytree" + nums).stdout(numstr).exit(0)
 
 

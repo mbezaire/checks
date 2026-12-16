@@ -60,7 +60,7 @@ def runs3():
     with open('binarytree.c') as f:
         data = f.read()
 
-    data = data.replace("int main(","void other(")
+    data = data.replace("int main(","int other(")
     with open('binarytree.c','w') as f:
         f.write(data)
 
